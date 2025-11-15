@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Your Journey - Khel Seekho</title>
+        <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Purple Theme Variables */
+        :root {
+            --primary-bg: #0f0716;
+            --secondary-bg: #1a1029;
+            --accent-purple: #7B4BFF;
+            --bright-purple: #9D6EFF;
+            --light-text: #F4EEFF;
+            --muted-text: #D4C5FF;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: var(--primary-bg);
+            color: var(--light-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated light rays */
+        @keyframes lightRay1 {
+            0% { opacity: 0.2; transform: rotate(0deg); }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.2; transform: rotate(360deg); }
+        }
+
+        @keyframes lightRay2 {
+            0% { opacity: 0.2; transform: rotate(180deg); }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.2; transform: rotate(540deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 60px rgba(123, 75, 255, 0.4), 0 0 120px rgba(157, 110, 255, 0.2), inset 0 0 40px rgba(123, 75, 255, 0.1); }
+            50% { box-shadow: 0 0 100px rgba(123, 75, 255, 0.6), 0 0 200px rgba(157, 110, 255, 0.3), inset 0 0 60px rgba(123, 75, 255, 0.15); }
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(123, 75, 255, 0.4) 0%, rgba(157, 110, 255, 0.2) 30%, transparent 80%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: lightRay1 10s infinite ease-in-out;
+            z-index: 0;
+            margin: 0 auto;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 950px;
+            height: 950px;
+            background: radial-gradient(circle, rgba(157, 110, 255, 0.3) 0%, rgba(123, 75, 255, 0.1) 40%, transparent 85%);
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: lightRay2 12s infinite ease-in-out reverse;
+            z-index: 0;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 1100px;
+            width: 92%;
+            animation: pulse-glow 4s ease-in-out infinite;
+            padding: 80px 60px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(26, 16, 41, 0.6), rgba(15, 7, 22, 0.4));
+            border: 2px solid rgba(123, 75, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--bright-purple), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.35rem;
+            color: var(--muted-text);
+            margin-bottom: 50px;
+            line-height: 1.6;
+            white-space: nowrap;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            padding: 18px 52px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--bright-purple));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid transparent;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(123, 75, 255, 0.4), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-cta:hover::before {
+            left: 100%;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(123, 75, 255, 0.6),
+                        0 0 30px rgba(157, 110, 255, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border-color: var(--bright-purple);
+        }
+
+        .btn-cta:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        /* Features Section */
+        .features-section {
+            width: 100%;
+            padding: 80px 40px;
+            background: var(--secondary-bg);
+        }
+
+        .features-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--light-text);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(123, 75, 255, 0.1), rgba(157, 110, 255, 0.05));
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(123, 75, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-purple);
+            box-shadow: 0 10px 30px rgba(123, 75, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--bright-purple);
+        }
+
+        .feature-card p {
+            color: var(--muted-text);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            width: 100%;
+            padding: 80px 40px;
+            background: linear-gradient(135deg, var(--primary-bg), var(--secondary-bg));
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--light-text);
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--muted-text);
+            margin-bottom: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .features-section,
+            .cta-section {
+                padding: 60px 20px;
+            }
+
+            .features-section h2,
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Khel Seekho</h1>
+            <p class="hero-subtitle">Master any sport with personalized training plans tailored just for you</p>
+            
+            <a href="{{ url_for('create_profile') }}" class="btn-primary btn-large btn-cta">Start Your Journey</a>
+        </div>
+    </div>
+    
+    <section class="features-section">
+        <h2>Why Choose Kheel Seekho?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Personalized Plans</h3>
+                <p>Training programs adapted to your experience, goals, and fitness level</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">⚽</div>
+                <h3>Multiple Sports</h3>
+                <p>Basketball, Football, Wrestling, Powerlifting, Calisthenics, and more</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Find Coaches</h3>
+                <p>Connect with local coaches and training facilities near you</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎥</div>
+                <h3>Video Tutorials</h3>
+                <p>Learn from expert-curated video contents for every sport level</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section">
+        <h2>Ready to Transform Your Athletic Journey?</h2>
+        <p>Join thousands of beginners who are mastering new sports with confidence</p>
+        <a href="{{ url_for('create_profile') }}" class="btn-primary">Get Started Now</a>
+    </section>
+</body>
+</html>

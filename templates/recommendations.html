@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Training Plan - Khel Seekho</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {# Debug banner removed - do not show session info in UI #}
+    <div class="personalized-plan-container">
+        <!-- Header Section -->
+        <div class="plan-header">
+            <div class="header-content">
+                <h1>Your Personalized {{ sport }} Plan</h1>
+                <p class="customized-text">
+                    Customized for <span class="highlight-name">{{ user_name }}</span> • {{ activity_level.title() }} Level
+                </p>
+            </div>
+            <div class="header-accent"></div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <a href="{{ url_for('recommendations') }}" class="tab-link active">
+                <span class="tab-icon">📋</span>
+                <span class="tab-text">Training Plan</span>
+            </a>
+            <a href="#video-tutorials" class="tab-link">
+                <span class="tab-icon">📺</span>
+                <span class="tab-text">Video Tutorials</span>
+            </a>
+            <a href="/onboarding/coaches-nearby" class="btn btn-primary btn-lg">
+
+                <span class="tab-icon">👥</span>
+                <span class="tab-text">Find Coaches</span>
+            </a>
+        </div>
+
+        <!-- Main Section -->
+        <div class="section-container">
+            <!-- Foundational Exercises -->
+            <div class="training-section">
+                <div class="section-header">
+                    <div class="section-icon">⚡</div>
+                    <div>
+                        <h2 class="section-title">Foundational Exercises</h2>
+                        <p class="section-desc">Click on any skill to watch related videos</p>
+                    </div>
+                </div>
+
+                <div class="training-grid">
+                    <div class="training-card clickable-card" onclick="searchVideos('Core strength and leg power for {{ sport }}')">
+                        <div class="card-icon-container"><div class="card-icon">🏋️</div></div>
+                        <h3>Core Strength Training</h3>
+                        <ul class="skill-list">
+                            <li>Planks & leg raises</li>
+                            <li>Russian twists</li>
+                            <li>Hip strength</li>
+                            <li>Lower back stability</li>
+                        </ul>
+                        <div class="card-footer"><span class="badge badge-foundation">Click to Learn</span></div>
+                    </div>
+
+                    <div class="training-card clickable-card" onclick="searchVideos('Endurance and stamina building for {{ sport }}')">
+                        <div class="card-icon-container"><div class="card-icon">⚡</div></div>
+                        <h3>Conditioning</h3>
+                        <ul class="skill-list">
+                            <li>Cardiovascular endurance</li>
+                            <li>Round stamina (2-3 min)</li>
+                            <li>Recovery between rounds</li>
+                            <li>Mental toughness</li>
+                        </ul>
+                        <div class="card-footer"><span class="badge badge-foundation">Click to Learn</span></div>
+                    </div>
+
+                    <div class="training-card clickable-card" onclick="searchVideos('Flexibility and joint mobility for {{ sport }}')">
+                        <div class="card-icon-container"><div class="card-icon">🧘</div></div>
+                        <h3>Flexibility Training</h3>
+                        <ul class="skill-list">
+                            <li>Hip mobility</li>
+                            <li>Shoulder flexibility</li>
+                            <li>Ankle range of motion</li>
+                            <li>Dynamic stretching</li>
+                        </ul>
+                        <div class="card-footer"><span class="badge badge-foundation">Click to Learn</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sport-Specific Skills -->
+            <div class="training-section">
+                <div class="section-header">
+                    <div class="section-icon">🎯</div>
+                    <div>
+                        <h2 class="section-title">Sport-Specific Skills</h2>
+                        <p class="section-desc">Click on any skill to watch related videos</p>
+                    </div>
+                </div>
+
+                <div class="training-grid">
+                    <div class="training-card clickable-card" onclick="searchVideos('Stance and positioning techniques for {{ sport }}')">
+                        <div class="card-icon-container"><div class="card-icon">🚀</div></div>
+                        <h3>Stance & Positioning</h3>
+                        <ul class="skill-list">
+                            <li>Neutral wrestling stance</li>
+                            <li>Weight distribution</li>
+                            <li>Center of gravity</li>
+                            <li>Balance maintenance</li>
+                        </ul>
+                        <div class="card-footer"><span class="badge badge-sport">Click to Learn</span></div>
+                    </div>
+
+                    <div class="training-card clickable-card" onclick="searchVideos('Takedown and control techniques for {{ sport }}')">
+                        <div class="card-icon-container"><div class="card-icon">💪</div></div>
+                        <h3>Takedown Techniques</h3>
+                        <ul class="skill-list">
+                            <li>Takedown setup</li>
+                            <li>Level changes</li>
+                            <li>Mat control</li>
+                            <li>Scoring basics</li>
+                        </ul>
+                        <div class="card-footer"><span class="badge badge-sport">Click to Learn</span></div>
+                    </div>
+
+                    <div class="training-card clickable-card" onclick="searchVideos('Grip strength and hand techniques for {{ sport }}')">
+                        <div class="card-icon-container"><div class="card-icon">👐</div></div>
+                        <h3>Grip & Hand Work</h3>
+                        <ul class="skill-list">
+                            <li>Grip strength building</li>
+                            <li>Hand positioning</li>
+                            <li>Wrist control</li>
+                            <li>Hold execution</li>
+                        </ul>
+                        <div class="card-footer"><span class="badge badge-sport">Click to Learn</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Tutorials -->
+            <div class="training-section" id="video-tutorials">
+                <div class="section-header">
+                    <div class="section-icon">📺</div>
+                    <div>
+                        <h2 class="section-title">Video Tutorials</h2>
+                        <p class="section-desc" id="current-search">Learn new skills with expert videos</p>
+                    </div>
+                </div>
+
+                <div id="youtube-videos-container" class="youtube-grid">
+                    <div class="loading-skeleton">
+                        <div class="skeleton-item"></div>
+                        <div class="skeleton-item"></div>
+                        <div class="skeleton-item"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="next-steps-section">
+                <div class="next-steps-text">
+                    <h2>Ready to Find a Coach?</h2>
+                    <p>Get personalized guidance from professional coaches in your area</p>
+                </div>
+                <div style="margin-top:12px;" class="action-buttons">
+                    <!-- ✅ CORRECTED: Find Coaches button with proper url_for() -->
+                     <a href="/onboarding/coaches-nearby" class="btn btn-primary btn-lg">
+
+                        <span class="tab-icon">👥</span>
+                        <span class="btn-text">Find Coaches</span>
+                    </a>
+                    <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-lg">
+                        <span class="btn-icon">🚪</span>
+                        <span class="btn-text">Logout</span>
+                    </a>
+                </div>
+            </div>
+
+           
+        </div>
+    </div>
+
+
+   <!-- YouTube API Script -->
+    <script src="https://apis.google.com/js/api.js"></script>
+    <script>
+        const YOUTUBE_API_KEY = 'AIzaSyDBPchC_QvvK26zMqjfKNif7je7QPf4b7M';
+        const SPORT_NAME = '{{ sport }}';
+        let currentSearchQuery = '';
+
+        function searchVideos(skillKeyword) {
+            currentSearchQuery = skillKeyword;
+            document.getElementById('current-search').textContent = '🔍 Searching for: ' + skillKeyword;
+            document.getElementById('video-tutorials').scrollIntoView({ behavior: 'smooth' });
+            loadYouTubeVideos(skillKeyword);
+        }
+
+        function loadYouTubeVideos(searchQuery = null) {
+            if (!YOUTUBE_API_KEY || YOUTUBE_API_KEY === 'YOUR_API_KEY_HERE') {
+                document.getElementById('youtube-videos-container').innerHTML =
+                    '<div class="error-message">⚠️ YouTube API key not configured.</div>';
+                return;
+            }
+
+            const query = searchQuery ? `${searchQuery} tutorial` : `${SPORT_NAME} training tutorial`;
+            const maxResults = 6;
+            const apiUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(query)}&type=video&maxResults=${maxResults}&key=${YOUTUBE_API_KEY}&order=relevance&videoDuration=long`;
+
+            fetch(apiUrl)
+                .then(response => {
+                    if (!response.ok) throw new Error(`API Error: ${response.status}`);
+                    return response.json();
+                })
+                .then(data => displayYouTubeVideos(data.items))
+                .catch(error => {
+                    console.error('Error fetching videos', error);
+                    document.getElementById('youtube-videos-container').innerHTML =
+                        '<div class="error-message">❌ Unable to load videos. Check API configuration.</div>';
+                });
+        }
+
+        function displayYouTubeVideos(videos) {
+            const container = document.getElementById('youtube-videos-container');
+            if (!videos || videos.length === 0) {
+                container.innerHTML = '<div class="error-message">No videos found. Try another skill.</div>';
+                return;
+            }
+            container.innerHTML = '';
+            videos.forEach((video, idx) => {
+                const videoId = video.id.videoId;
+                const thumbnail = (video.snippet.thumbnails && video.snippet.thumbnails.medium) ? video.snippet.thumbnails.medium.url : '';
+                const title = video.snippet.title || '';
+                const channelTitle = video.snippet.channelTitle || '';
+                const publishedAt = new Date(video.snippet.publishedAt).toLocaleDateString();
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'youtube-video-card';
+                wrapper.innerHTML = `
+                    <div class="video-thumbnail-wrapper">
+                        <img src="${thumbnail}" alt="${title}" class="youtube-thumbnail" loading="lazy">
+                        <div class="play-button">▶</div>
+                    </div>
+                    <div class="youtube-video-info">
+                        <div class="youtube-video-title">${title}</div>
+                        <div class="youtube-channel">📺 ${channelTitle}</div>
+                        <div class="youtube-stats">📅 ${publishedAt}</div>
+                    </div>
+                `;
+                wrapper.addEventListener('click', () => window.open('https://www.youtube.com/watch?v=' + videoId, '_blank'));
+                container.appendChild(wrapper);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadYouTubeVideos();
+        });
+    </script>
+
+    <script>
+        // Debug helper: attach click listeners to Find Coaches anchors
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectors = 'a[href="/onboarding/coaches-nearby"]';
+            document.querySelectorAll(selectors).forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    console.log('DEBUG: Find Coaches link clicked', anchor, e);
+                    // allow normal navigation a moment; if prevented elsewhere, force it
+                    setTimeout(function() {
+                        if (window.location.pathname !== '/onboarding/coaches-nearby') {
+                            console.log('DEBUG: forcing navigation to /onboarding/coaches-nearby');
+                            window.location.href = '/onboarding/coaches-nearby';
+                        }
+                    }, 50);
+                });
+            });
+        });
+    </script>
+
+    <!-- Back To Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <span class="bt-icon">⬆</span>
+    </button>
+
+    <script>
+        (function() {
+            const btn = document.getElementById('backToTop');
+            const showAfter = 100; // px scrolled before showing (lowered)
+
+            // Helper to get current scrollTop across browsers
+            function getScrollTop() {
+                return window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+            }
+
+            // If the page uses a scrollable container instead of window, detect it.
+            function findScrollableContainer() {
+                // common candidates
+                const candidates = [document.scrollingElement || document.documentElement, document.body, document.querySelector('.section-container'), document.querySelector('.personalized-plan-container')];
+                for (const el of candidates) {
+                    if (!el) continue;
+                    const hasScrollable = el.scrollHeight > el.clientHeight + 2;
+                    if (hasScrollable) return el;
+                }
+                return window;
+            }
+
+            const scrollContainer = findScrollableContainer();
+
+            function checkScroll() {
+                const top = (scrollContainer === window) ? getScrollTop() : (scrollContainer.scrollTop || 0);
+                // show if scrolled down beyond threshold
+                if (top > showAfter) {
+                    btn.classList.add('show');
+                    return;
+                }
+
+                // fallback: if the page is tall enough and user scrolled a bit (handles some browsers)
+                const totalHeight = (scrollContainer === window) ? Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) : scrollContainer.scrollHeight;
+                const visibleHeight = (scrollContainer === window) ? window.innerHeight : scrollContainer.clientHeight;
+                const scrolledFromBottom = totalHeight - (top + visibleHeight);
+                if (scrolledFromBottom > 20 && top > 10) {
+                    btn.classList.add('show');
+                } else {
+                    btn.classList.remove('show');
+                }
+            }
+
+            // Smooth scroll to top (works for window and for a scrollable container)
+            function scrollToTop(e) {
+                e && e.preventDefault();
+                if (scrollContainer === window) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    // animate for container
+                    scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+
+            // Attach listeners
+            if (scrollContainer === window) {
+                window.addEventListener('scroll', checkScroll, { passive: true });
+            } else {
+                scrollContainer.addEventListener('scroll', checkScroll, { passive: true });
+            }
+            btn.addEventListener('click', scrollToTop);
+
+            // Initialize (and allow a short delay for layout)
+            setTimeout(checkScroll, 120);
+        })();
+    </script>
+
+</body>
+</html>

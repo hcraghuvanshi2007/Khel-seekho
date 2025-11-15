@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Sport - Khel Seekho</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="onboarding-container">
+        <a href="javascript:history.back()" class="btn-back">← Back</a>
+        
+        <h1>Choose Your Sport</h1>
+        <p class="subtitle">Select a sport you'd like to learn and master</p>
+        
+        <form method="POST" class="sports-selection-form">
+            <div class="sports-grid">
+                {% for sport in sports %}
+                    <label class="sport-card">
+                        <input type="radio" name="sport" value="{{ sport.name }}" required>
+                        <div class="sport-content">
+                            <div class="sport-icon">{{ sport.icon }}</div>
+                            <h3>{{ sport.name }}</h3>
+                            <p>{{ sport.description }}</p>
+                            <button type="button" class="btn-select" disabled>Select {{ sport.name }}</button>
+                        </div>
+                    </label>
+                {% endfor %}
+            </div>
+            
+            <button type="submit" class="btn-primary btn-large">Continue</button>
+        </form>
+    </div>
+    
+    <script>
+        // Enable button when radio selected
+        const radios = document.querySelectorAll('input[name="sport"]');
+        const buttons = document.querySelectorAll('.btn-select');
+        
+        radios.forEach((radio, index) => {
+            radio.addEventListener('change', function() {
+                buttons.forEach(btn => btn.disabled = true);
+                if (this.checked) {
+                    buttons[index].disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,794 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Khel Seekho{% endblock %}
+
+{% block content %}
+
+<style>
+    * {
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+    }
+    html, body {
+        width: 100% !important;
+        height: 100% !important;
+        background: #000;
+        overflow-x: hidden !important;
+    }
+    .login-wrapper {
+        width: 100vw !important;
+        min-height: 100vh;
+        display: flex;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #000;
+        position: relative;
+        overflow: hidden;
+    }
+    .login-wrapper::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite;
+    }
+    .login-wrapper::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: float 10s ease-in-out infinite reverse;
+    }
+    @keyframes float {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(30px, 30px); }
+    }
+    .left-content {
+        flex: 1;
+        background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0d0d1a 100%);
+        padding: 60px 40px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        z-index: 10;
+    }
+    .left-content > * {
+        position: relative;
+        z-index: 1;
+    }
+    .brand-section {
+        margin-bottom: 50px !important;
+        padding: 0 !important;
+        text-align: center;
+        position: relative;
+    }
+    /* Ball moves horizontal and bounces */
+    .brand-logo-animation {
+        position: relative;
+        width: 100%;
+        height: 90px;
+        overflow: visible;
+    }
+    .brand-logo {
+        font-size: 50px;
+        display: block;
+        position: absolute;
+        animation: moveBounce 4s linear infinite;
+        left: 0; /* Start at left edge */
+        filter: drop-shadow(0 8px 16px rgba(168, 85, 247, 0.3));
+    }
+    @keyframes moveBounce {
+        0% {
+            left: 0%;
+            transform: translateY(-40px) scaleX(1);
+            opacity: 0;
+        }
+        5% {opacity: 1;}
+        10% {transform: translateY(0) scaleX(1.1);}
+        20% {transform: translateY(-25px) scaleX(0.98);}
+        27% {transform: translateY(0) scaleX(1.1);}
+        37% {transform: translateY(-18px) scaleX(0.96);}
+        42% {transform: translateY(0) scaleX(1.1);}
+        60% {left: 50%;}
+        62% {transform: translateY(-12px) scaleX(0.97);}
+        69% {transform: translateY(0) scaleX(1.1);}
+        76% {transform: translateY(-8px) scaleX(0.99);}
+        80% {left: 100%;}
+        84% {transform: translateY(0) scaleX(1.1);}
+        87% {transform: translateY(-3px) scaleX(1.0);}
+        92% {transform: translateY(0) scaleX(1.0);}
+        100% {
+            left: 100%;
+            transform: translateY(0) scaleX(1);
+            opacity: 1;
+        }
+    }
+    .brand-title {
+        font-size: 42px;
+        font-weight: 900;
+        margin-bottom: 12px !important;
+        padding: 0 !important;
+        background: linear-gradient(135deg, #fff 0%, #a855f7 50%, #d8b4fe 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);
+        letter-spacing: -1px;
+        animation: fadeInScale 0.8s ease;
+    }
+    @keyframes fadeInScale {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+    .brand-subtitle-container {
+        margin-bottom: 30px !important;
+        padding: 0 !important;
+        overflow: hidden;
+        position: relative;
+        height: 20px;
+        display: flex;
+        align-items: center;
+    }
+    .brand-subtitle-container::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 30px;
+        background: linear-gradient(90deg, #0a0e27 0%, transparent 100%);
+        z-index: 5;
+        pointer-events: none;
+    }
+    .brand-subtitle-container::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 30px;
+        background: linear-gradient(90deg, transparent 0%, #0a0e27 100%);
+        z-index: 5;
+        pointer-events: none;
+    }
+    .brand-subtitle {
+        font-size: 13px;
+        color: #a8a8b8;
+        font-weight: 600;
+        white-space: nowrap;
+        animation: slideText 15s linear infinite;
+        padding: 0 !important;
+        margin: 0 !important;
+        letter-spacing: 1px;
+    }
+    @keyframes slideText {
+        0% {
+            transform: translateX(100%);
+        }
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+    .features {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .feature-item {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 20px;
+        background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(59, 130, 246, 0.05) 100%);
+        border: 1px solid rgba(168, 85, 247, 0.2);
+        border-radius: 12px;
+        animation: fadeInUp 0.8s ease;
+        animation-fill-mode: both;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        margin: 0 !important;
+    }
+    .feature-item::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 150px;
+        height: 150px;
+        background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+        border-radius: 50%;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .feature-item:hover {
+        transform: translateX(8px) translateY(-2px);
+        background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(59, 130, 246, 0.1) 100%);
+        border-color: rgba(168, 85, 247, 0.4);
+        box-shadow: 0 12px 30px rgba(168, 85, 247, 0.2), inset 0 0 20px rgba(168, 85, 247, 0.05);
+    }
+    .feature-item:hover::before {
+        opacity: 1;
+    }
+    .feature-item:nth-child(1) { animation-delay: 0.1s; }
+    .feature-item:nth-child(2) { animation-delay: 0.2s; }
+    .feature-item:nth-child(3) { animation-delay: 0.3s; }
+    .feature-item:nth-child(4) { animation-delay: 0.4s; }
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .feature-icon {
+        font-size: 40px;
+        min-width: 50px;
+        text-align: center;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(59, 130, 246, 0.15) 100%);
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+    .feature-item:hover .feature-icon {
+        transform: scale(1.1) rotate(5deg);
+        background: linear-gradient(135deg, rgba(168, 85, 247, 0.3) 0%, rgba(59, 130, 246, 0.25) 100%);
+    }
+    .feature-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        flex: 1;
+    }
+    .feature-content h3 {
+        font-size: 16px;
+        color: #fff;
+        margin-bottom: 6px !important;
+        font-weight: 700;
+        padding: 0 !important;
+        background: linear-gradient(135deg, #fff 0%, #d8b4fe 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        transition: all 0.3s ease;
+    }
+    .feature-item:hover .feature-content h3 {
+        -webkit-text-fill-color: unset;
+        color: #a855f7;
+    }
+    .feature-content p {
+        font-size: 13px;
+        color: #8a8a9e;
+        line-height: 1.6;
+        margin: 0 !important;
+        padding: 0 !important;
+        transition: all 0.3s ease;
+    }
+    .feature-item:hover .feature-content p {
+        color: #b0b0c0;
+    }
+    .right-content {
+        flex: 1;
+        background: linear-gradient(135deg, #1a1f3a 0%, #0d1629 50%, #0a0e27 100%);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+        z-index: 10;
+    }
+    .login-form-section {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        position: relative;
+        z-index: 10;
+        margin: 0 !important;
+    }
+    .login-form-container {
+        width: 100%;
+        max-width: 380px;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .form-header {
+        text-align: center;
+        margin-bottom: 28px !important;
+        padding: 0 !important;
+    }
+    .form-header h2 {
+        font-size: 26px;
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 6px !important;
+        padding: 0 !important;
+    }
+    .form-header p {
+        font-size: 13px;
+        color: #8a8a9e;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .alerts {
+        margin-bottom: 18px !important;
+        padding: 0 !important;
+    }
+    .alert {
+        padding: 10px 12px;
+        border-radius: 8px;
+        margin-bottom: 8px !important;
+        font-size: 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        animation: slideDown 0.4s ease;
+    }
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .alert-success {
+        background: rgba(34, 197, 94, 0.1);
+        color: #86efac;
+        border-left: 3px solid #22c55e;
+    }
+    .alert-error {
+        background: rgba(239, 68, 68, 0.1);
+        color: #fca5a5;
+        border-left: 3px solid #ef4444;
+    }
+    .form-group {
+        margin-bottom: 16px !important;
+        padding: 0 !important;
+    }
+    .form-label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        color: #8a8a9e;
+        margin-bottom: 5px !important;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 0 !important;
+    }
+    .form-input {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #2d2d44;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #fff;
+        background: #13172a;
+        transition: all 0.3s ease;
+        font-weight: 400;
+        font-family: inherit;
+        margin: 0 !important;
+    }
+    .form-input::placeholder {
+        color: #5a5a6e;
+        font-weight: 400;
+    }
+    .form-input:focus {
+        outline: none;
+        border-color: #a855f7;
+        background: #1a1f35;
+        box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+    }
+    .form-input:hover:not(:focus) {
+        border-color: #3d3d52;
+    }
+    .remember-forgot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px !important;
+        font-size: 12px;
+        padding: 0 !important;
+    }
+    .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .remember-me input[type="checkbox"] {
+        width: 14px;
+        height: 14px;
+        cursor: pointer;
+        accent-color: #a855f7;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .remember-me label {
+        cursor: pointer;
+        color: #8a8a9e;
+        font-weight: 500;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .forgot-password {
+        color: #a855f7;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .forgot-password:hover {
+        color: #d8b4fe;
+        text-decoration: underline;
+    }
+    .login-button {
+        width: 100%;
+        padding: 12px 20px !important;
+        background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px !important;
+    }
+    .login-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(168, 85, 247, 0.4);
+        background: linear-gradient(135deg, #c084fc 0%, #a855f7 100%);
+    }
+    .login-button:active {
+        transform: translateY(0);
+    }
+    .divider {
+        display: flex;
+        align-items: center;
+        margin: 14px 0 !important;
+        gap: 10px;
+        color: #3d3d52;
+        font-size: 11px;
+        padding: 0 !important;
+    }
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #2d2d44;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .signup-section {
+        text-align: center;
+        font-size: 12px;
+        color: #8a8a9e;
+        font-weight: 500;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .signup-link {
+        color: #a855f7;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.3s;
+    }
+    .signup-link:hover {
+        color: #d8b4fe;
+        text-decoration: underline;
+    }
+    .sports-carousel-section {
+        flex: 0 0 auto;
+        padding: 24px 30px;
+        border-top: 1px solid #2d2d44;
+        position: relative;
+        z-index: 10;
+        margin: 0 !important;
+    }
+    .carousel-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #8a8a9e;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 14px !important;
+        padding: 0 !important;
+    }
+    .sports-carousel {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        padding-bottom: 6px !important;
+        margin: 0 !important;
+    }
+    .sports-carousel::-webkit-scrollbar {
+        height: 4px;
+    }
+    .sports-carousel::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+    }
+    .sports-carousel::-webkit-scrollbar-thumb {
+        background: rgba(168, 85, 247, 0.3);
+        border-radius: 2px;
+    }
+    .sports-carousel::-webkit-scrollbar-thumb:hover {
+        background: rgba(168, 85, 247, 0.5);
+    }
+    .sport-card {
+        flex: 0 0 auto;
+        width: 90px;
+        padding: 12px 8px !important;
+        background: linear-gradient(135deg, #1f2847 0%, #16192e 100%);
+        border: 1px solid #2d2d44;
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin: 0 !important;
+    }
+    .sport-card:hover {
+        transform: translateY(-3px);
+        border-color: #a855f7;
+        background: linear-gradient(135deg, #2a3354 0%, #1f2847 100%);
+        box-shadow: 0 8px 16px rgba(168, 85, 247, 0.2);
+    }
+    .sport-icon {
+        font-size: 26px;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .sport-name {
+        font-size: 10px;
+        color: #8a8a9e;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .sport-card:hover .sport-name {
+        color: #a855f7;
+    }
+    @media (max-width: 1024px) {
+        .login-wrapper {
+            flex-direction: column;
+        }
+        .left-content {
+            min-height: 50vh;
+            max-height: 50vh;
+        }
+        .right-content {
+            min-height: 50vh;
+        }
+        .login-form-section {
+            padding: 30px 20px;
+        }
+        .sports-carousel-section {
+            padding: 20px;
+        }
+        .form-header h2 {
+            font-size: 22px;
+        }
+        .brand-title {
+            font-size: 32px;
+        }
+    }
+    @media (max-width: 480px) {
+        .left-content {
+            padding: 30px 20px;
+        }
+        .login-form-section {
+            padding: 20px;
+        }
+        .login-form-container {
+            max-width: 100%;
+        }
+        .form-header h2 {
+            font-size: 18px;
+        }
+        .brand-title {
+            font-size: 26px;
+        }
+        .features {
+            gap: 12px;
+        }
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 32px;
+        }
+        .feature-content h3 {
+            font-size: 13px;
+        }
+        .feature-content p {
+            font-size: 11px;
+        }
+        .sport-card {
+            width: 80px;
+        }
+        .sport-icon {
+            font-size: 22px;
+        }
+        .sport-name {
+            font-size: 9px;
+        }
+    }
+</style>
+<div class="login-wrapper">
+    <div class="left-content">
+        <div class="brand-section">
+            <!-- BALL ANIMATION (moves horizonally and bounces) -->
+            <div class="brand-logo-animation">
+                <span class="brand-logo">⚽</span>
+            </div>
+            <!-- STYLED HEADING -->
+            <h1 class="brand-title">Khel Seekho</h1>
+            <!-- SCROLLING SUBTITLE -->
+            <div class="brand-subtitle-container">
+                <p class="brand-subtitle">🎯 Master Any Sport with Personalized Training • 👥 Expert Coaches Nearby • 📈 Track Your Progress • 🚀 Achieve Your Goals</p>
+            </div>
+        </div>
+        <div class="features">
+            <div class="feature-item">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-content">
+                    <h3>Personalized Training Plans</h3>
+                    <p>Get training plans adapted to your fitness level and goals</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">👥</div>
+                <div class="feature-content">
+                    <h3>Expert Coaches</h3>
+                    <p>Connect with experienced coaches near you</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🎬</div>
+                <div class="feature-content">
+                    <h3>Video Tutorials</h3>
+                    <p>Learn from expert-curated video content</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🏆</div>
+                <div class="feature-content">
+                    <h3>Track Progress</h3>
+                    <p>Monitor your improvement and achievements</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="right-content">
+        <div class="login-form-section">
+            <div class="login-form-container">
+                <div class="form-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your account</p>
+                </div>
+                <div class="alerts">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }}">
+                                    <span>
+                                        {% if category == 'success' %}✓{% else %}⚠{% endif %}
+                                    </span>
+                                    <span>{{ message }}</span>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                </div>
+                <form method="POST" action="{{ url_for('login') }}">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-input" placeholder="Enter your password" required>
+                    </div>
+                    <div class="remember-forgot">
+                        <label class="remember-me">
+                            <input type="checkbox" name="remember">
+                            <label>Remember me</label>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="login-button">Sign In</button>
+                </form>
+                <div class="divider">New User?</div>
+                <div class="signup-section">
+                    Create an account <a href="{{ url_for('register') }}" class="signup-link">Sign up here</a>
+                </div>
+            </div>
+        </div>
+        <div class="sports-carousel-section">
+            <div class="carousel-title">Popular Sports</div>
+            <div class="sports-carousel">
+                <div class="sport-card" onclick="selectSport('Basketball')">
+                    <div class="sport-icon">🏀</div>
+                    <div class="sport-name">Basketball</div>
+                </div>
+                <div class="sport-card" onclick="selectSport('Football')">
+                    <div class="sport-icon">⚽</div>
+                    <div class="sport-name">Football</div>
+                </div>
+                <div class="sport-card" onclick="selectSport('Cricket')">
+                    <div class="sport-icon">🏏</div>
+                    <div class="sport-name">Cricket</div>
+                </div>
+                <div class="sport-card" onclick="selectSport('Tennis')">
+                    <div class="sport-icon">🎾</div>
+                    <div class="sport-name">Tennis</div>
+                </div>
+                <div class="sport-card" onclick="selectSport('Wrestling')">
+                    <div class="sport-icon">🤼</div>
+                    <div class="sport-name">Wrestling</div>
+                </div>
+                <div class="sport-card" onclick="selectSport('Powerlifting')">
+                    <div class="sport-icon">🏋️</div>
+                    <div class="sport-name">Powerlifting</div>
+                </div>
+                <div class="sport-card" onclick="selectSport('Yoga')">
+                    <div class="sport-icon">🧘</div>
+                    <div class="sport-name">Yoga</div>
+                </div>
+                <div class="sport-card" onclick="selectSport('Badminton')">
+                    <div class="sport-icon">🏸</div>
+                    <div class="sport-name">Badminton</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function selectSport(sport) {
+        console.log(sport + ' selected!');
+    }
+</script>
+{% endblock %}

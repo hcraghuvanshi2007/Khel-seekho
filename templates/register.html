@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Khel Seekho</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Page-scoped dark purple palette */
+            --dark-bg: #0f0716; /* deep purple-black */
+            --dark-surface: #1a0a2a; /* mid purple */
+            --dark-card: #22132a; /* card surface */
+            --dark-border: #352244; /* border */
+            --accent-primary: #7B4BFF; /* vibrant violet */
+            --accent-secondary: #5A2BFF; /* deeper violet */
+            --text-primary: #F4EEFF; /* soft white */
+            --text-secondary: rgba(244,238,255,0.78);
+            --text-muted: #9b87a8;
+        }
+
+        body {
+            background: radial-gradient(800px 400px at 10% 10%, rgba(123,75,255,0.06), transparent),
+                        linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-surface) 100%);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .register-split {
+            display: flex;
+            min-height: 100vh;
+            align-items: stretch;
+        }
+
+        .auth-left {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: rgba(26, 31, 46, 0.4);
+        }
+
+        .auth-box {
+            background: linear-gradient(135deg, var(--dark-card) 0%, rgba(37, 45, 61, 0.8) 100%);
+            border: 1px solid var(--dark-border);
+            border-radius: 16px;
+            padding: 50px 45px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 60px rgba(123, 75, 255, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+            opacity: 0.5;
+        }
+
+        .auth-box h1 {
+            color: var(--accent-primary);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .auth-box .subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(26, 31, 46, 0.6);
+            border: 1px solid var(--dark-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background: rgba(123, 75, 255, 0.04);
+            box-shadow: 0 0 0 3px rgba(123, 75, 255, 0.08);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #00a8cc 100%);
+            color: var(--dark-bg);
+            box-shadow: 0 4px 15px rgba(91, 43, 255, 0.22);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(91, 43, 255, 0.26);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid var(--dark-border);
+        }
+
+        .auth-footer p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .auth-footer a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-left: 6px;
+        }
+
+        .auth-footer a:hover {
+            color: var(--accent-secondary);
+            text-decoration: underline;
+        }
+
+        .flash-message {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid #ff6b6b;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+            font-size: 13px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== RIGHT SIDE ===== */
+        .auth-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at center, rgba(0, 30, 50, 0.6) 0%, rgba(0, 0, 0, 0.9) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cheers-container {
+            position: fixed;
+            bottom: 80px;
+            right: 30px;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .cheers-message {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.4);
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+                      popOut 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 2.5s forwards;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0) translateX(100px) rotate(-30deg); }
+            100% { opacity: 1; transform: scale(1) translateX(0) rotate(0deg); }
+        }
+
+        @keyframes popOut {
+            0% { opacity: 1; transform: scale(1) translateY(0); }
+            100% { opacity: 0; transform: scale(0.5) translateY(100px) rotate(30deg); }
+        }
+
+        .cheers-emoji {
+            font-size: 24px;
+            display: inline-block;
+            margin-right: 8px;
+            animation: bounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--accent-primary);
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        @keyframes confettiFall {
+            0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(300px) rotate(360deg); }
+        }
+
+        /* ===== BASKETBALL SECTION - NO OVERLAPPING ===== */
+        .hoop-section {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 30px;
+        }
+
+        /* LABEL AT TOP */
+        .hoop-label {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #00a8cc 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(91, 43, 255, 0.18);
+            margin-bottom: 30px;
+            z-index: 50;
+        }
+
+        /* BACKBOARD + RIM + NET - GROUPED TOGETHER */
+        .hoop-group {
+            position: relative;
+            width: 320px;
+            height: 380px;
+        }
+
+        /* BACKBOARD */
+        .backboard {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(200, 220, 240, 0.25) 0%, rgba(150, 180, 220, 0.15) 100%);
+            border: 3px solid rgba(100, 150, 200, 0.4);
+            border-radius: 12px;
+            box-shadow: 0 0 40px rgba(123, 75, 255, 0.12), inset 0 0 30px rgba(123, 75, 255, 0.06);
+            top: 0;
+            left: 0;
+        }
+
+        /* RIM */
+        .rim-container {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 240px;
+            z-index: 10;
+        }
+
+        .rim-bar {
+            width: 100%;
+            height: 18px;
+            background: linear-gradient(90deg, #8b6914 0%, #d4a574 25%, #f7ad37 50%, #d4a574 75%, #8b6914 100%);
+            border-radius: 9px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 
+                        inset 0 2px 4px rgba(255, 255, 255, 0.3),
+                        inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .rim-support-left {
+            position: absolute;
+            width: 10px;
+            height: 50px;
+            background: linear-gradient(90deg, #555, #888, #555);
+            left: 50px;
+            top: 18px;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .rim-support-right {
+            position: absolute;
+            width: 10px;
+            height: 50px;
+            background: linear-gradient(90deg, #555, #888, #555);
+            right: 50px;
+            top: 18px;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* NET */
+        .net-container {
+            position: absolute;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 220px;
+            z-index: 8;
+        }
+
+        svg.net-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+        }
+
+        /* BALL */
+        .basketball {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #ffcf84 0%, #ff9500 40%, #c24607 100%);
+            border-radius: 50%;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            box-shadow: 0 6px 20px rgba(255, 149, 0, 0.5);
+            animation: dropBallToGoal 2.0s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+        }
+
+        @keyframes dropBallToGoal {
+            0% { top: -80px; opacity: 1; }
+            10% { top: 40px; }
+            30% { top: 140px; }
+            50% { top: 200px; opacity: 1; }
+            60% { top: 280px; opacity: 0.8; }
+            70% { top: 320px; opacity: 0; }
+            100% { top: 450px; opacity: 0; }
+        }
+
+        /* CHEERS/MESSAGE AREA */
+        .message-area {
+            margin-top: 40px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            z-index: 30;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .register-split { flex-direction: column; }
+            .auth-left {
+                flex: 1;
+                padding: 30px 15px;
+                min-height: 70vh;
+            }
+            .auth-box {
+                padding: 35px 25px;
+                max-width: 100%;
+            }
+            .auth-right {
+                flex: 1;
+                min-height: 60vh;
+                padding: 40px 20px;
+            }
+            .hoop-group {
+                width: 280px;
+                height: 320px;
+            }
+            .hoop-label {
+                margin-bottom: 20px;
+                font-size: 12px;
+            }
+            .rim-container { top: 60px; }
+            .net-container {
+                top: 100px;
+                width: 180px;
+                height: 180px;
+            }
+            .cheers-container {
+                bottom: 20px;
+                right: 15px;
+                left: 15px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark-surface);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--dark-border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="register-split">
+        <!-- LEFT: Registration Form -->
+        <div class="auth-left">
+            <div class="auth-box">
+                <h1>🚀 Create Account</h1>
+                <p class="subtitle">Start your fitness journey with Khel Seekho</p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="flash-message{% if category == 'success' %} flash-success{% endif %}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? 
+                        <a href="{{ url_for('login') }}">Sign In</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Basketball Animation -->
+        <div class="auth-right">
+            <div class="cheers-container" id="cheersContainer"></div>
+
+            <div class="hoop-section">
+                <!-- LABEL -->
+                <div class="hoop-label">🏀 Basketball Hoop 🏀</div>
+
+                <!-- BASKETBALL HOOP GROUP -->
+                <div class="hoop-group">
+                    <!-- BACKBOARD -->
+                    <div class="backboard"></div>
+
+                    <!-- RIM -->
+                    <div class="rim-container">
+                        <div class="rim-bar"></div>
+                        <div class="rim-support-left"></div>
+                        <div class="rim-support-right"></div>
+                    </div>
+
+                    <!-- NET -->
+                    <div class="net-container">
+                        <svg class="net-svg" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="15" y1="15" x2="15" y2="130" stroke="#e8b564" stroke-width="2.5" opacity="0.9"/>
+                            <line x1="30" y1="15" x2="28" y2="130" stroke="#f0c878" stroke-width="2.2" opacity="0.85"/>
+                            <line x1="50" y1="15" x2="50" y2="135" stroke="#ffd699" stroke-width="2.5" opacity="0.9"/>
+                            <line x1="70" y1="15" x2="72" y2="130" stroke="#f0c878" stroke-width="2.2" opacity="0.85"/>
+                            <line x1="85" y1="15" x2="85" y2="130" stroke="#e8b564" stroke-width="2.5" opacity="0.9"/>
+
+                            <line x1="20" y1="30" x2="80" y2="30" stroke="#d4a574" stroke-width="1.5" opacity="0.6"/>
+                            <line x1="18" y1="50" x2="82" y2="50" stroke="#d4a574" stroke-width="1.5" opacity="0.6"/>
+                            <line x1="16" y1="70" x2="84" y2="70" stroke="#d4a574" stroke-width="1.5" opacity="0.6"/>
+                            <line x1="14" y1="90" x2="86" y2="90" stroke="#d4a574" stroke-width="1.5" opacity="0.6"/>
+                            <line x1="12" y1="110" x2="88" y2="110" stroke="#d4a574" stroke-width="1.5" opacity="0.6"/>
+
+                            <ellipse cx="50" cy="130" rx="14" ry="6" fill="none" stroke="#e8b564" stroke-width="2" opacity="0.8"/>
+                        </svg>
+                    </div>
+
+                    <!-- BALL -->
+                    <div class="basketball"></div>
+                </div>
+
+                <!-- MESSAGE AREA -->
+                <div class="message-area">Watch the ball drop through the hoop!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cheersMessages = [
+            '<span class="cheers-emoji">🎉</span> GOAL!',
+            '<span class="cheers-emoji">🔥</span> AWESOME!',
+            '<span class="cheers-emoji">🎊</span> NICE SHOT!',
+            '<span class="cheers-emoji">⚡</span> EPIC!',
+            '<span class="cheers-emoji">💯</span> PERFECT!',
+            '<span class="cheers-emoji">🏀</span> SWISH!',
+            '<span class="cheers-emoji">🌟</span> LEGENDARY!',
+        ];
+
+        function showCheersMessage() {
+            const container = document.getElementById('cheersContainer');
+            const randomMessage = cheersMessages[Math.floor(Math.random() * cheersMessages.length)];
+
+            const messageEl = document.createElement('div');
+            messageEl.className = 'cheers-message';
+            messageEl.innerHTML = randomMessage;
+
+            container.appendChild(messageEl);
+            createConfetti();
+
+            setTimeout(() => { messageEl.remove(); }, 3000);
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 8; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = (Math.random() * 100) + 'vw';
+                confetti.style.top = (Math.random() * 50) + 'vh';
+                confetti.style.background = ['#00d4ff', '#ff6b35', '#4ade80', '#fbbf24'][Math.floor(Math.random() * 4)];
+                confetti.style.animation = `confettiFall ${1.5 + Math.random()}s linear forwards`;
+
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 2500);
+            }
+        }
+
+        setInterval(showCheersMessage, 2800);
+    </script>
+</body>
+</html>

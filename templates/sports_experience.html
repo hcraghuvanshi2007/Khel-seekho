@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Experience - Khel Seekho</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Page-scoped restyle for Sports Experience */
+        :root {
+            --primary-bg: #0f0716;
+            --secondary-bg: #1a1029;
+            --accent-purple: #7B4BFF;
+            --bright-purple: #9D6EFF;
+            --light-text: #F4EEFF;
+            --muted-text: #D4C5FF;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            color: var(--light-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            overflow-y: scroll;
+        }
+
+        .onboarding-container { padding: 40px 20px; }
+
+        .onboarding-box { max-width: 760px; margin: 0 auto; padding: 48px; border-radius: 18px; }
+
+        .onboarding-box h1 { font-size: 2.6rem; color: var(--light-text); margin-bottom: 10px; }
+        .onboarding-box .subtitle { color: var(--muted-text); margin-bottom: 24px; }
+
+        /* Back button: rounded, visible, with subtle shadow */
+        .btn-back {
+            display: inline-block;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, rgba(123,75,255,0.95), rgba(157,110,255,0.95));
+            color: #fff !important;
+            text-decoration: none;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            transition: all 0.18s ease;
+            box-shadow: 0 8px 20px rgba(123,75,255,0.18), inset 0 -2px 0 rgba(0,0,0,0.06);
+            text-shadow: 0 1px 0 rgba(0,0,0,0.25);
+        }
+
+        .btn-back:hover { transform: translateX(-3px); box-shadow: 0 12px 28px rgba(123,75,255,0.28); }
+
+        .radio-group { display: grid; gap: 18px; }
+
+        /* Form panel: subtle translucent dark card instead of glaring white */
+        .experience-form {
+            margin-top: 28px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+            padding: 26px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.03);
+            box-shadow: 0 12px 40px rgba(11,7,16,0.45) inset;
+        }
+
+        .radio-option { display:flex; align-items:center; background: linear-gradient(180deg, rgba(11,7,16,0.35), rgba(26,16,41,0.4)); padding: 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.03); }
+
+        .radio-option input { width: 20px; height: 20px; margin-right: 18px; accent-color: var(--accent-purple); }
+
+        .radio-title { display:block; font-weight:700; color: var(--bright-purple); font-size:1.05rem; }
+        .radio-desc { display:block; color: var(--muted-text); font-size:0.95rem; }
+
+        .btn-primary { width: 220px; padding: 14px 22px; font-weight:700; }
+
+        /* Ensure no right-side gap (defensive) */
+        html::before, html::after, body::before, body::after { display:none !important; }
+    </style>
+</head>
+<body>
+    <div class="onboarding-container">
+        <div class="onboarding-box">
+            <a href="{{ url_for('create_profile') }}" class="btn-back">← Back</a>
+            
+            <h1>Your Sports Experience</h1>
+            <p class="subtitle">Do you have prior sports experience?</p>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <form method="POST" class="experience-form">
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="prior_experience" value="yes" required>
+                        <span class="radio-label">
+                            <span class="radio-title">Yes</span>
+                            <span class="radio-desc">I have played sports before</span>
+                        </span>
+                    </label>
+                    
+                    <label class="radio-option">
+                        <input type="radio" name="prior_experience" value="no" required>
+                        <span class="radio-label">
+                            <span class="radio-title">No</span>
+                            <span class="radio-desc">I'm a complete beginner</span>
+                        </span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-large">Continue</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

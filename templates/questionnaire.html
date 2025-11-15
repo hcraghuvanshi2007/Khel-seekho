@@ -1,0 +1,254 @@
+
+{% extends "base.html" %}
+
+{% block title %}Experience Assessment - Khel Seekho{% endblock %}
+
+{% block content %}
+<!-- External Stylesheet -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+:root{ --bg:#0f0b17; --card:rgba(18,13,30,0.92); --muted:#bfb6d9; --accent:#7B4BFF; --accent-2:#5CC3B8 }
+
+/* Force-hide global decorative pseudo-elements for this page */
+html.questionnaire-page, html.questionnaire-page body { overflow-x: hidden; }
+body::before, body::after, html::before, html::after, .questionnaire-container::before, .questionnaire-card::before { display:none !important; content:none !important; }
+
+/* High-specificity overrides to ensure no white panels remain */
+.questionnaire-container, .questionnaire-container * { background: transparent !important; color: inherit !important; }
+.questionnaire-card, .questionnaire-card * { background: transparent !important; color: inherit !important; }
+
+.questionnaire-container { display:flex; justify-content:center; padding:48px 20px; min-height: calc(100vh - 120px); }
+.questionnaire-card {
+    width: min(900px, 96%);
+    background: linear-gradient(180deg, rgba(20,15,30,0.86), rgba(16,12,26,0.84)) !important;
+    backdrop-filter: blur(8px) saturate(120%);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.03) !important;
+    padding: 28px;
+    box-shadow: 0 8px 30px rgba(3,2,8,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    color: #e9e6f5 !important;
+    animation: cardFade 420ms ease both;
+}
+
+@keyframes cardFade { from { opacity:0; transform: translateY(12px) scale(.995);} to{ opacity:1; transform:none;} }
+
+.questionnaire-card h1 { font-size:1.6rem; margin:6px 0 6px; letter-spacing:0.4px; text-shadow: 0 4px 30px rgba(123,75,255,0.12); }
+.subtitle { color: var(--muted); margin-bottom:16px; }
+
+/* Emoji spacing for question headings */
+.question-emoji{ display:inline-block; margin-right:10px; transform: translateY(2px); font-size:1.05em; }
+
+/* Progress bar */
+.progress-bar{ background: transparent !important; height:8px; border-radius:20px; margin:12px 0 22px; overflow:hidden; border:1px solid rgba(255,255,255,0.03);} 
+.progress{ height:100%; background: linear-gradient(90deg,var(--accent), var(--accent-2)) !important; width:0%; transition:width 280ms ease; box-shadow: 0 6px 22px rgba(91,54,255,0.12) inset; }
+
+/* Form sections: explicit dark card with !important to beat global styles */
+.form-section{ background: linear-gradient(180deg, rgba(12,9,20,0.72), rgba(24,18,34,0.68)) !important; padding:20px; border-radius:12px; margin-bottom:18px; border-left:4px solid rgba(92,195,184,0.08) !important; position:relative; overflow:hidden; animation: fadeInUp .45s ease both; box-shadow: 0 6px 18px rgba(0,0,0,0.45) inset; }
+.form-section:nth-of-type(1){ animation-delay: 0.04s;} .form-section:nth-of-type(2){ animation-delay: 0.08s;} .form-section:nth-of-type(3){ animation-delay: 0.12s;} .form-section:nth-of-type(4){ animation-delay: 0.16s;} .form-section:nth-of-type(5){ animation-delay: 0.20s;}
+
+@keyframes fadeInUp { from { opacity:0; transform: translateY(10px);} to { opacity:1; transform:none;} }
+
+.question-number { position:absolute; left:14px; top:14px; background: linear-gradient(180deg,#f6e7ff22,#f1dbff11); color:#e7d9f8; padding:8px 12px; border-radius:20px; font-weight:600; font-size:0.9rem; box-shadow: 0 6px 18px rgba(123,75,255,0.04); }
+
+/* Inputs */
+input[type="text"], textarea, select { width:100% !important; padding:14px 16px; border-radius:8px; border:1px solid rgba(255,255,255,0.04) !important; background: rgba(255,255,255,0.02) !important; color: #efeefe !important; outline:none; transition: box-shadow .18s ease, transform .12s ease; }
+input[type="text"]::placeholder, textarea::placeholder { color: rgba(255,255,255,0.45) !important; }
+
+.radio-group { display:flex; flex-direction:column; gap:12px; margin-top:12px; }
+.radio-option{ display:flex; align-items:center; gap:12px; padding:14px; border-radius:10px; background: linear-gradient(180deg, rgba(30,26,40,0.65), rgba(24,20,36,0.6)) !important; border:1px solid rgba(255,255,255,0.03) !important; color: #e7e3f6 !important; cursor:pointer; transition: transform .12s ease, box-shadow .12s ease; }
+.radio-option input{ accent-color: var(--accent) !important; transform: scale(1.0); margin-right:8px; }
+.radio-option:hover{ transform: translateY(-3px); box-shadow: 0 10px 26px rgba(3,2,8,0.45); }
+
+.btn-primary{ background: linear-gradient(90deg, var(--accent), var(--accent-2)) !important; color: #0a0611; border:none; padding:12px 20px; border-radius:12px; font-weight:700; box-shadow: 0 8px 30px rgba(91,54,255,0.14); transition: transform .12s ease, box-shadow .16s ease; }
+.btn-primary:hover{ transform: translateY(-4px); box-shadow: 0 18px 50px rgba(91,54,255,0.22); }
+
+.questionnaire-card h1::after{ content:''; display:inline-block; width:8px; height:8px; margin-left:8px; border-radius:50%; background: radial-gradient(circle at 30% 20%, rgba(123,75,255,0.9), rgba(92,195,184,0.6)); filter: blur(8px); opacity:.85; animation: floaty 3.4s ease-in-out infinite; vertical-align:middle; transform-origin:center; }
+@keyframes floaty{ 0%{ transform: translateY(0);} 50%{ transform: translateY(-6px) scale(1.02);} 100%{ transform: translateY(0);} }
+
+input:focus, .radio-option:focus-within { box-shadow: 0 6px 26px rgba(123,75,255,0.08); transform: translateY(-2px); }
+
+.questionnaire-container, .questionnaire-card, .form-section { max-width:100% !important; box-sizing:border-box; }
+
+@media (max-width:600px){ .questionnaire-card { padding:18px; } .questionnaire-card h1 { font-size:1.3rem; } }
+</style>
+
+<div class="questionnaire-container">
+    <div class="questionnaire-card">
+        <h1>📋 Experience Assessment</h1>
+        <p class="subtitle">Help us personalize your training plan based on your background</p>
+        
+        <div class="progress-bar">
+            <div class="progress" style="width: 0%"></div>
+        </div>
+        
+        <form method="POST" action="{{ url_for('experience_questionnaire') }}" id="questionnaireForm">
+            
+            <!-- Question 1: What sport did you play previously? -->
+            <div class="form-section">
+                <div class="question-number">1 / 5 <span class="question-emoji" aria-hidden="true">🏆 </span></div>
+                <br>
+                <br>
+                <h3>What sport did you play previously?</h3>
+                <input type="text" name="sport_played" placeholder="e.g., Basketball, Football, Cricket, Tennis..." required>
+            </div>
+            
+            <!-- Question 2: Years of Experience -->
+            <div class="form-section">
+                <div class="question-number">2 / 5 <span class="question-emoji" aria-hidden="true">⏱️</span></div>
+                <br>
+                <br>
+                <h3>How many years of experience do you have?</h3>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="years_experience" value="Less than 1 year" required>
+                        <span>Less than 1 year</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="years_experience" value="1-3 years">
+                        <span>1-3 years</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="years_experience" value="3-5 years">
+                        <span>3-5 years</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="years_experience" value="5+ years">
+                        <span>5+ years</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Question 3: Highest Level Played -->
+            <div class="form-section">
+                <div class="question-number">3 / 5<span class="question-emoji" aria-hidden="true">🎯</span></div>
+                <br>
+                <br>
+                <h3>What's your highest level of competition?</h3>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="competition_level" value="School level" required>
+                        <span>School level</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="competition_level" value="College/University level">
+                        <span>College/University level</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="competition_level" value="State level">
+                        <span>State level</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="competition_level" value="National level">
+                        <span>National level</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="competition_level" value="Recreational/Casual">
+                        <span>Recreational/Casual only</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Question 4: Primary Goal -->
+            <div class="form-section">
+                <div class="question-number">4 / 5<span class="question-emoji" aria-hidden="true">🎪</span></div>
+                <br>
+                <br>
+                <h3>What's your primary goal?</h3>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="goal" value="Learn basics" required>
+                        <span>Learn basics and fundamentals</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="goal" value="Improve specific skills">
+                        <span>Improve specific skills</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="goal" value="Stay fit and healthy">
+                        <span>Stay fit and healthy</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="goal" value="Competitive training">
+                        <span>Competitive training and tournaments</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="goal" value="Professional development">
+                        <span>Professional development</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Question 5: Hours per week -->
+            <div class="form-section">
+                <div class="question-number">5 / 5<span class="question-emoji" aria-hidden="true">⏰</span></div>
+                <br>
+                <br>
+                <h3>How many hours per week can you dedicate?</h3>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="hours_per_week" value="1-2 hours" required>
+                        <span>1-2 hours (Light commitment)</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="hours_per_week" value="3-5 hours">
+                        <span>3-5 hours (Moderate commitment)</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="hours_per_week" value="5-7 hours">
+                        <span>5-7 hours (High commitment)</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="hours_per_week" value="7+ hours">
+                        <span>7+ hours (Professional level)</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="form-section">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    ✓ Get My Personalized Plan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Update progress bar as user fills the form
+    const form = document.getElementById('questionnaireForm');
+    const inputs = form.querySelectorAll('input[required]');
+    
+    function updateProgress() {
+        let filled = 0;
+        inputs.forEach(input => {
+            if (input.type === 'text' && input.value.trim() !== '') filled++;
+            if (input.type === 'radio' && input.checked) filled++;
+        });
+        const progress = (filled / inputs.length) * 100;
+        document.querySelector('.progress').style.width = Math.max(5, progress) + '%';
+    }
+
+    form.addEventListener('change', updateProgress);
+    form.addEventListener('keyup', updateProgress);
+    
+    // Initialize progress bar
+    updateProgress();
+
+    // Smooth scrolling to next question
+    const radioOptions = document.querySelectorAll('.radio-option input[type="radio"]');
+    radioOptions.forEach(radio => {
+        radio.addEventListener('change', function() {
+            updateProgress();
+            // Optional: Scroll to next section
+            const nextSection = this.closest('.form-section').nextElementSibling;
+            if (nextSection && nextSection.classList.contains('form-section')) {
+                setTimeout(() => {
+                    nextSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        });
+    });
+</script>
+{% endblock %}

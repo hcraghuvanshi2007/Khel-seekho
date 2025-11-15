@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block title %}Find Coaches - Khel Seekho{% endblock %}
+
+{% block content %}
+
+<!-- Leaflet CSS (MUST BE FIRST) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<!-- External Stylesheet -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<div class="premium-container">
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="float-element"></div>
+        <div class="float-element" style="animation-delay: 2s;"></div>
+        <div class="float-element" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="premium-header">
+        <div class="header-content">
+            <h1>🏆 Find Coaches for {{ sport }}</h1>
+            <p class="header-subtitle">Discover top-rated coaches in your area • {{ sport }} Training</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-animated">
+                        <span class="alert-icon">{% if category == 'success' %}✓{% else %}⚠{% endif %}</span>
+                        <span class="alert-message">{{ message }}</span>
+                        <button type="button" class="alert-close" onclick="this.parentElement.style.display='none';">×</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- MAP SECTION -->
+        {% if coaches %}
+        <div class="map-section">
+            <div class="section-title-group">
+                <h2 class="section-title">📍 Coaches on Map</h2>
+                <p class="section-subtitle">Click on markers to see coach details</p>
+            </div>
+
+            <!-- MAP CONTAINER (CRITICAL FOR LEAFLET) -->
+            <div id="map" class="map-container"></div>
+        </div>
+        {% endif %}
+
+        <!-- COACHES LIST SECTION -->
+        {% if coaches %}
+            <div class="coaches-header">
+                <h2>👥 Available Coaches</h2>
+                <p>{{ coaches|length }} professional coach{{ 's' if coaches|length != 1 else '' }} ready to train you</p>
+            </div>
+
+            <div class="coaches-container">
+                {% for coach in coaches %}
+                    <div class="coach-card premium-card" onclick="this.classList.toggle('expanded')">
+                        <!-- Card Header -->
+                        <div class="card-header">
+                            <div class="coach-avatar">{{ coach.name[0] if coach.name else '?' }}</div>
+                            <div class="coach-title">
+                                <h3>{{ coach.name if coach.name else 'Professional Coach' }}</h3>
+                                <p class="coach-spec">{{ coach.qualification if coach.qualification else 'Expert Trainer' }}</p>
+                            </div>
+                            <div class="rating-badge">
+                                <span class="star">⭐</span>
+                                <span class="rating-text">{{ "%.1f"|format(coach.average_rating) if coach.average_rating else '0.0' }}/5</span>
+                                <span class="reviews-count">({{ coach.total_reviews if coach.total_reviews else '0' }})</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Info -->
+                        <div class="quick-info">
+                            <span class="info-item">📍 {{ coach.location if coach.location else 'Location TBD' }}</span>
+                            <span class="info-item">📅 {{ coach.experience if coach.experience else '5' }}+ years</span>
+                        </div>
+
+                        <!-- Expandable Content -->
+                        <div class="expandable-content">
+                            <!-- Detailed Info -->
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <label>📍 Location</label>
+                                    <span>{{ coach.location if coach.location else 'Not specified' }}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <label>📅 Experience</label>
+                                    <span>{{ coach.experience if coach.experience else 'N/A' }} years</span>
+                                </div>
+                                <div class="detail-item">
+                                    <label>🎓 Qualification</label>
+                                    <span>{{ coach.qualification if coach.qualification else 'N/A' }}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <label>📧 Email</label>
+                                    <a href="mailto:{{ coach.email if coach.email else '#' }}">{{ coach.email if coach.email else 'Contact unavailable' }}</a>
+                                </div>
+                                <div class="detail-item">
+                                    <label>📱 Phone</label>
+                                    <span>{{ coach.phone if coach.phone else 'Not provided' }}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <label>⭐ Rating</label>
+                                    <span>{{ "%.1f"|format(coach.average_rating) if coach.average_rating else '0.0' }}/5.0 ({{ coach.total_reviews if coach.total_reviews else '0' }} reviews)</span>
+                                </div>
+                            </div>
+
+                            <!-- Reviews Section -->
+                            {% if coach.reviews %}
+                                <div class="reviews-section">
+                                    <h4>⭐ Recent Reviews</h4>
+                                    {% for review in coach.reviews[:2] %}
+                                        <div class="review-item">
+                                            <div class="review-header">
+                                                <strong>{{ review[0] if review[0] else 'Anonymous' }}</strong>
+                                                <span class="review-rating">{{ review[1] if review[1] else '5' }}/5</span>
+                                            </div>
+                                            <p class="review-text">"{{ review[2] }}"</p>
+                                            <small class="review-date">{{ review[3] if review[3] is string else 'Recently' }}</small>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="no-reviews-msg">
+                                    💬 No reviews yet. Be the first to review!
+                                </div>
+                            {% endif %}
+
+                            <!-- Review Form -->
+                            {% if not coach.user_already_reviewed %}
+                                <form method="POST" action="{{ url_for('submit_review', coach_id=coach.id) }}" class="review-form">
+                                    <label class="form-label">✍️ Share Your Experience</label>
+                                    <input type="hidden" name="coach_id" value="{{ coach.id }}">
+
+                                    <select name="rating" required class="form-control">
+                                        <option value="">Select Rating</option>
+                                        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                                        <option value="4">⭐⭐⭐⭐ Very Good</option>
+                                        <option value="3">⭐⭐⭐ Good</option>
+                                        <option value="2">⭐⭐ Fair</option>
+                                        <option value="1">⭐ Poor</option>
+                                    </select>
+
+                                    <textarea name="review_text" placeholder="Share your experience with this coach..." required class="form-control"></textarea>
+
+                                    <button type="submit" class="btn btn-submit">Submit Review</button>
+                                </form>
+                            {% else %}
+                                <div class="already-reviewed-msg">
+                                    ✓ You've already reviewed this coach
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-coaches">
+                <div class="no-coaches-content">
+                    <h3>🔍 No coaches available</h3>
+                    <p>Check back soon for {{ sport }} coaches in your area!</p>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Back Button -->
+        <div class="action-buttons">
+            <a href="{{ url_for('recommendations') }}" class="btn btn-back">← Back to Training Plan</a>
+            <a href="{{ url_for('index') }}" class="btn btn-home">🏠 Start Over</a>
+        </div>
+    </div>
+</div>
+
+<!-- Leaflet JS (AFTER CONTAINER) -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- MAP INITIALIZATION SCRIPT -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Prevent card collapse when interacting with review form
+        document.querySelectorAll('.review-form').forEach(function(form) {
+            form.addEventListener('click', function(event) {
+                event.stopPropagation();
+            });
+        });
+
+        // Check if map element exists
+        var mapElement = document.getElementById('map');
+        if (!mapElement) {
+            console.log('Map element not found');
+            return;
+        }
+
+        // Initialize map
+        var map = L.map('map').setView([28.6139, 77.2090], 13);
+
+        // Add tile layer (OpenStreetMap)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19,
+            minZoom: 2
+        }).addTo(map);
+
+        // Coach markers data
+        var coachesData = [
+            {% for coach in coaches %}
+            {
+                id: {{ coach.id }},
+                name: "{{ coach.name | default('Coach') }}",
+                location: "{{ coach.location | default('Location TBD') }}",
+                lat: {{ coach.latitude | default(28.6139) }},
+                lng: {{ coach.longitude | default(77.2090) }},
+                email: "{{ coach.email | default('N/A') }}",
+                phone: "{{ coach.phone | default('N/A') }}",
+                rating: {{ coach.average_rating | default(0) }},
+                experience: {{ coach.experience | default(0) }},
+                qualification: "{{ coach.qualification | default('Professional') }}"
+            },
+            {% endfor %}
+        ];
+
+        console.log('Total coaches to map:', coachesData.length);
+
+        // Create bounds for auto-fit
+        var bounds = L.latLngBounds();
+
+        // Add markers for each coach
+        coachesData.forEach(function(coach, index) {
+            var latlng = L.latLng(coach.lat, coach.lng);
+            bounds.extend(latlng);
+
+            // Create marker
+            var marker = L.circleMarker(latlng, {
+                radius: 14,
+                fillColor: '#FF7A50',
+                color: '#ffffff',
+                weight: 3,
+                opacity: 1,
+                fillOpacity: 0.85
+            });
+
+            // Create popup content
+            var popupContent = `
+                <div class="map-popup">
+                    <h4>${coach.name}</h4>
+                    <p><strong>🎓</strong> ${coach.qualification}</p>
+                    <p><strong>📍</strong> ${coach.location}</p>
+                    <p><strong>⭐</strong> ${coach.rating.toFixed(1)}/5.0</p>
+                    <p><strong>📅</strong> ${coach.experience} years experience</p>
+                    <p><strong>📧</strong> ${coach.email}</p>
+                    <p><strong>📱</strong> ${coach.phone}</p>
+                </div>
+            `;
+
+            marker.bindPopup(popupContent);
+            marker.addTo(map);
+
+            console.log('Marker added for coach:', coach.name);
+        });
+
+        // Fit map to all markers
+        if (coachesData.length > 0) {
+            map.fitBounds(bounds, { padding: [50, 50] });
+            console.log('Map fitted to bounds');
+        } else {
+            console.log('No coaches to display on map');
+        }
+    });
+</script>
+
+{% endblock %}
