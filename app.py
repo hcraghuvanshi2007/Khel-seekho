@@ -12,21 +12,20 @@ from datetime import datetime
 from functools import wraps
 import traceback
 
+
 # Load environment variables from .env file
 load_dotenv()
 
 # Initialize Flask app
 app = Flask(__name__)
 
+
 # ====================================================================
 # CONFIGURATION
 # ====================================================================
 
-app.secret_key = os.environ.get('SECRET_KEY', 'fallback-secret-key-123')
-app.config['MYSQL_HOST'] = os.environ.get('MYSQL_HOST', 'localhost')
-app.config['MYSQL_USER'] = os.environ.get('MYSQL_USER', 'root')
-app.config['MYSQL_PASSWORD'] = os.environ.get('MYSQL_PASSWORD', '')
-app.config['MYSQL_DB'] = os.environ.get('MYSQL_DB', 'khel_seekho_db')
+from config import Config
+app.config.from_object(Config)
 
 # Initialize MySQL
 mysql = MySQL(app)
