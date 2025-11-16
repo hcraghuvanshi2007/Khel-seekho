@@ -40,7 +40,7 @@ app.config['MYSQL_PORT'] = MYSQL_PORT
 
 # SSL REQUIRED for Aiven
 app.config['MYSQL_CLIENT_FLAGS'] = [1]  # CLIENT_SSL
-app.config['MYSQL_SSL_CA'] = MYSQL_SSL_CA
+app.config['MYSQL_SSL_CA'] = 'ca.pem'
 
 
 # Initialize MySQL
