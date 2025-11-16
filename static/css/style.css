@@ -1000,7 +1000,6 @@ select.form-control {
 
 @font-face {
   font-family: 'FKGroteskNeue';
-  /* Use a local copy for privacy and to remove external Perplexity reference. */
   /* Place the file at: static/fonts/FKGroteskNeue.woff2 */
   src: url('/static/fonts/FKGroteskNeue.woff2') format('woff2');
   font-weight: 100 900;
@@ -1010,7 +1009,7 @@ select.form-control {
 
 
 /* ====================================================================
-   KHEL SEEKHO - Global Styles (Enhanced)
+   KHEL SEEKHO
    ==================================================================== */
 
 /* Root Variables - Using Design System */
@@ -1942,7 +1941,7 @@ nav {
 }
 
 /* ====================================================================
-   Start Journey Page - Dark & Elegant Theme
+   Start Journey Page 
    ==================================================================== */
 
 .hero-section {
@@ -2335,7 +2334,7 @@ nav {
 }
 
 /* ====================================================================
-   Recommendations Page - Dark & Elegant Theme
+   Recommendations Page 
    ==================================================================== */
 
 /* Overall Page Styling */
@@ -3326,7 +3325,7 @@ body {
 }
 
 /* ====================================================================
-   Coaches Nearby Page - Dark & Elegant Theme
+   Coaches Nearby Page
    ==================================================================== */
 
 /* Background Animation */
@@ -4351,7 +4350,7 @@ textarea.form-control {
 }
 
 /* ====================================================================
-   Create Profile Page - Dark & Elegant Theme with Effects
+   Create Profile Page
    ==================================================================== */
 
 /* Body and background */
@@ -4789,7 +4788,7 @@ body::after {
 }
 
 /* ====================================================================
-   Questionnaire Page - Dark & Elegant Theme with Interactive UI
+   Questionnaire Page
    ==================================================================== */
 
 /* Container and background */
@@ -5241,7 +5240,7 @@ body::after {
   }
 }
 /* ====================================================================
-   Sports Selection Page - Dark & Elegant Theme with Interactive UI
+   Sports Selection Page 
    ==================================================================== */
 
 /* Main sports selection styling */
@@ -5571,7 +5570,7 @@ body::after {
   }
 }
 /* ====================================================================
-   ADVANCED ANIMATIONS FOR ENHANCED INTERACTIVITY
+   ADVANCED ANIMATIONS
    ==================================================================== */
 
 /* Keyframe Animations - Advanced */
@@ -6415,7 +6414,7 @@ body::after {
 }
 
 /* ====================================================================
-   REGISTER PAGE STYLING - DARK ELEGANT THEME WITH ANIMATIONS
+   REGISTER PAGE STYLING 
    ==================================================================== */
 
 /* Register Page Layout */
