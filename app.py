@@ -22,12 +22,26 @@ app = Flask(__name__)
 # ====================================================================
 # CONFIGURATION
 # ====================================================================
+from config import (
+    MYSQL_HOST,
+    MYSQL_USER,
+    MYSQL_PASSWORD,
+    MYSQL_DB,
+    MYSQL_PORT,
+    MYSQL_SSL_CA
+)
 
-app.secret_key = os.environ.get('SECRET_KEY', 'fallback-secret-key-123')
-app.config['MYSQL_HOST'] = os.environ.get('MYSQL_HOST', 'localhost')
-app.config['MYSQL_USER'] = os.environ.get('MYSQL_USER', 'root')
-app.config['MYSQL_PASSWORD'] = os.environ.get('MYSQL_PASSWORD', '')
-app.config['MYSQL_DB'] = os.environ.get('MYSQL_DB', 'khel_seekho_db')
+# Apply DB Settings
+app.config['MYSQL_HOST'] = MYSQL_HOST
+app.config['MYSQL_USER'] = MYSQL_USER
+app.config['MYSQL_PASSWORD'] = MYSQL_PASSWORD
+app.config['MYSQL_DB'] = MYSQL_DB
+app.config['MYSQL_PORT'] = MYSQL_PORT
+
+# SSL REQUIRED for Aiven
+app.config['MYSQL_CLIENT_FLAGS'] = [1]  # CLIENT_SSL
+app.config['MYSQL_SSL_CA'] = MYSQL_SSL_CA
+
 
 # Initialize MySQL
 mysql = MySQL(app)

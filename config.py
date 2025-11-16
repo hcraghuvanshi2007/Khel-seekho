@@ -1,11 +1,10 @@
 import os
-from dotenv import load_dotenv
 
-load_dotenv()
+# Read values from environment
+MYSQL_HOST = os.getenv("MYSQL_HOST")
+MYSQL_USER = os.getenv("MYSQL_USER")
+MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD")
+MYSQL_DB = os.getenv("MYSQL_DB")
+MYSQL_PORT = int(os.getenv("MYSQL_PORT", 3306))
+MYSQL_SSL_CA = os.getenv("MYSQL_SSL_CA")  # path: ca.pem
 
-class Config:
-    SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key-change-this')
-    MYSQL_HOST = os.getenv('MYSQL_HOST', 'localhost')
-    MYSQL_USER = os.getenv('MYSQL_USER', 'root')
-    MYSQL_PASSWORD = os.getenv('MYSQL_PASSWORD', '')
-    MYSQL_DB = os.getenv('MYSQL_DB', 'khel_seekho_db')
