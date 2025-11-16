@@ -90,6 +90,29 @@ khel-seekho/
 
 ---
 
+📷Output
+---
+
+1.<img width="1920" height="1080" alt="Screenshot (33)" src="https://github.com/user-attachments/assets/06ba49a5-6232-4494-a92c-15eeb6fe4752" />
+
+2.<img width="1920" height="1080" alt="Screenshot (34)" src="https://github.com/user-attachments/assets/ef0cc9c2-db0d-4432-a8e9-c474045bed96" />
+
+3.<img width="1920" height="1080" alt="Screenshot (35)" src="https://github.com/user-attachments/assets/2b23a869-feca-494d-85c5-8da65eeb6221" />
+
+4.<img width="1920" height="1080" alt="Screenshot (36)" src="https://github.com/user-attachments/assets/94b7ecf3-9ecb-4cff-bd1e-ff95d56bd4af" />
+
+5.<img width="1920" height="1080" alt="Screenshot (37)" src="https://github.com/user-attachments/assets/10c46c87-3e97-4cb6-81ff-cccdbad53db0" />
+
+6.<img width="1920" height="1080" alt="Screenshot (38)" src="https://github.com/user-attachments/assets/e28af292-72b6-42ab-abee-34d81cb007dd" />
+
+7.<img width="1920" height="1080" alt="Screenshot (39)" src="https://github.com/user-attachments/assets/b8260d3e-6c3f-4493-b7a4-7dee3fd32ee5" />
+
+8.<img width="1920" height="1080" alt="Screenshot (40)" src="https://github.com/user-attachments/assets/fe7aca9e-8b45-4669-8c33-68a3579fddfd" />
+
+9.<img width="1920" height="1080" alt="Screenshot (41)" src="https://github.com/user-attachments/assets/5a648a33-f5d8-4d3c-968a-075260e99ed8" />
+
+---
+
 🔌 Database Setup (Aiven MySQL)
 ---
 1.Upload schema.sql into Aiven using MySQL Workbench
@@ -142,17 +165,17 @@ Steps:
 ---
 
 If you have any questions or want improvements:
-mrsameer12082006@gmail.com
-kartik.s1280@gmail.com
-ayeshsrivastava@gmail.com
-hcraghuvanshi2007@gmail.com
+1.mrsameer12082006@gmail.com
+2.kartik.s1280@gmail.com
+3.ayeshsrivastava@gmail.com
+4.hcraghuvanshi2007@gmail.com
 
 Contributors
 ---
-Sameer Mishra
-Kartik Sharma
-Ayesh Shrivastava
-Himanchal Raghuvanshi
+1.Sameer Mishra
+2.Kartik Sharma
+3.Ayesh Shrivastava
+4.Himanchal Raghuvanshi
 
 
 
