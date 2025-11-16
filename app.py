@@ -1,5 +1,4 @@
 # ====================================================================
-# COMPLETE app.py - Khel Seekho Backend (FULLY CORRECTED)
 # All Routes with Proper Database Integration
 # ====================================================================
 
@@ -461,7 +460,7 @@ def recommendations():
         return redirect(url_for('start_journey'))
 
 # ====================================================================
-# COACHES NEARBY ROUTE - CORRECTED WITH DATABASE RETRIEVAL
+# COACHES NEARBY ROUTE
 # ====================================================================
 
 @app.route('/onboarding/coaches-nearby')
@@ -473,7 +472,7 @@ def coaches_nearby():
     try:
         cur = mysql.connection.cursor()
 
-        # Get user's sport selection from database - THE KEY FIX!
+        # Get user's sport selection from database 
         cur.execute(
             "SELECT sport_selected FROM onboarding_sessions WHERE user_id = %s",
             (user_id,)
